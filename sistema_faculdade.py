@@ -1,11 +1,27 @@
-professores = []
+alunos = []
+contador_matriculas = {}
 
-def cadastrar_professor():
-    nome = input("Digite o nome do professor: ")
-    email = input("Digite o e-mail do professor: ")
-    sala_de_atendimento = input("Digite a sala de atendimento do professor: ")
-    professores.append({"nome": nome, "email": email, "sala_de_atendimento": sala_de_atendimento})
-    print(f"Professor {nome} cadastrado com sucesso!")
+def gerar_matricula(curso):
+    # Incrementa o contador para o curso
+    if curso not in contador_matriculas:
+        contador_matriculas[curso] = 1
+    else:
+        contador_matriculas[curso] += 1
+    return f"{curso}{contador_matriculas[curso]}"
+
+def cadastrar_aluno():
+    nome = input("Digite o nome do aluno: ")
+    email = input("Digite o e-mail do aluno: ")
+    curso = input("Digite o curso (ex: GES, GEC, GEA): ").upper()
+    matricula = gerar_matricula(curso)
+
+    alunos.append({
+        "nome": nome,
+        "email": email,
+        "curso": curso,
+        "matricula": matricula
+    })
+    print(f"Aluno {nome} cadastrado com sucesso! Matrícula: {matricula}")
 
 def listar_professores():
     if not professores:
@@ -36,10 +52,10 @@ def remover_professor():
 def main():
     while True:
         print("\nMenu de Opções:")
-        print("1. Cadastrar Professor")
-        print("2. Listar Professores")
-        print("3. Atualizar Professor")
-        print("4. Remover Professor")
+        print("1. Cadastrar Aluno")
+        print("2. Listar Alunos")
+        print("3. Atualizar Aluno")
+        print("4. Remover Aluno")
         print("5. Sair")
 
         opcao = input("Escolha uma opção: ")
