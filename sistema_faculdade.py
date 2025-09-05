@@ -23,31 +23,33 @@ def cadastrar_aluno():
     })
     print(f"Aluno {nome} cadastrado com sucesso! Matrícula: {matricula}")
 
-def listar_professores():
-    if not professores:
-        print("Nenhum professor cadastrado.")
+def listar_alunos():
+    if not alunos:
+        print("Nenhum aluno cadastrado.")
     else:
-        for professor in professores:
-            print(f"Nome: {professor['nome']}, E-mail: {professor['email']}, Sala: {professor['sala_de_atendimento']}")
+        for aluno in alunos:
+            print(f"Nome: {aluno['nome']}, Email: {aluno['email']}, "
+                  f"Curso: {aluno['curso']}, Matrícula: {aluno['matricula']}")
 
-def atualizar_professor():
-    nome = input("Digite o nome do professor a ser atualizado: ")
-    for professor in professores:
-        if professor["nome"] == nome:
-            professor["email"] = input("Digite o novo e-mail: ")
-            professor["sala_de_atendimento"] = input("Digite a nova sala de atendimento: ")
-            print("Professor atualizado com sucesso!")
+def atualizar_aluno():
+    matricula = input("Digite a matrícula do aluno a ser atualizado: ")
+    for aluno in alunos:
+        if aluno["matricula"] == matricula:
+            aluno["nome"] = input("Digite o novo nome: ")
+            aluno["email"] = input("Digite o novo e-mail: ")
+            aluno["curso"] = input("Digite o novo curso (ex: GES, GEC, GEA): ").upper()
+            print("Aluno atualizado com sucesso!")
             return
-    print("Professor não encontrado.")
+    print("Aluno não encontrado.")
 
-def remover_professor():
-    nome = input("Digite o nome do professor a ser removido: ")
-    for professor in professores:
-        if professor["nome"] == nome:
-            professores.remove(professor)
-            print("Professor removido com sucesso!")
+def remover_aluno():
+    matricula = input("Digite a matrícula do aluno a ser removido: ")
+    for aluno in alunos:
+        if aluno["matricula"] == matricula:
+            alunos.remove(aluno)
+            print("Aluno removido com sucesso!")
             return
-    print("Professor não encontrado.")
+    print("Aluno não encontrado.")
 
 def main():
     while True:
@@ -61,13 +63,13 @@ def main():
         opcao = input("Escolha uma opção: ")
 
         if opcao == '1':
-            cadastrar_professor()
+            cadastrar_aluno()
         elif opcao == '2':
-            listar_professores()
+            listar_alunos()
         elif opcao == '3':
-            atualizar_professor()
+            atualizar_aluno()
         elif opcao == '4':
-            remover_professor()
+            remover_aluno()
         elif opcao == '5':
             print("Saindo...")
             break
