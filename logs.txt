@@ -1,0 +1,22 @@
+Users/Victor/Documents/Projects/Crud_example/sistema_faculdade.py
+
+Menu de Opções:
+1. Cadastrar Aluno
+2. Listar Alunos
+3. Atualizar Aluno
+4. Remover Aluno
+5. Sair
+Escolha uma opção: 1
+Digite o nome do aluno: 2
+Digite o e-mail do aluno: 3
+Digite o curso (ex: GES, GEC, GEA): GES
+Aluno 2 cadastrado com sucesso! Matrícula: GES1
+
+Menu de Opções:
+1. Cadastrar Aluno
+2. Listar Alunos
+3. Atualizar Aluno
+4. Remover Aluno
+5. Sair
+Escolha uma opção: 2
+Nome: 2, Email: 3, Curso: GES, Matrícula: GES1
